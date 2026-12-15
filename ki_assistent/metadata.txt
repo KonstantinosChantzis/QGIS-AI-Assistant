@@ -1,0 +1,19 @@
+[general]
+name=KI-Assistent
+qgisMinimumVersion=3.28
+qgisMaximumVersion=4.99
+description=AI assistant chat panel (EN/DE) that plans QGIS Processing steps and runs them only after confirmation | KI-Assistent als Chat-Panel (DE/EN), der Processing-Schritte plant und erst nach Bestätigung ausführt
+about=Ask in English or German, e.g. "Buffer the water pipes by 10 m and show the buildings inside". An AI model (local Ollama by default, optional Anthropic Claude or OpenAI, or a built-in rule-based demo mode without AI) plans the steps. Every plan is checked strictly against a whitelist of 8 read-only Processing algorithms (buffer, extract by location, extract by expression, count points in polygon, dissolve, centroids, clip, reproject), against the layer and field names of the project and against value ranges. Nothing runs before you confirm; source data is never changed, results are added as temporary layers with categorized styling. All plans and tool calls are logged (JSON export). API keys only via environment variables. | Fragen auf Deutsch oder Englisch, z. B. „Puffer 10 m um die Wasserleitungen und zeige die Gebäude darin“. Ein KI-Modell (standardmäßig lokal mit Ollama, optional Anthropic Claude oder OpenAI, oder ein eingebauter regelbasierter Demo-Modus ohne KI) plant die Schritte. Jeder Plan wird streng geprüft: Whitelist mit 8 nur lesenden Processing-Algorithmen, Layer- und Feldnamen des Projekts, Wertebereiche. Nichts läuft ohne Bestätigung; Quelldaten bleiben unverändert, Ergebnisse kommen als temporäre Layer mit kategorisierter Darstellung. Alle Pläne und Werkzeugaufrufe werden protokolliert (JSON-Export). API-Schlüssel nur über Umgebungsvariablen.
+version=1.0.0
+author=Konstantinos Chantzis
+email=costashantzis@gmail.com
+homepage=https://github.com/KonstantinosChantzis/QGIS-AI-Assistant
+repository=https://github.com/KonstantinosChantzis/QGIS-AI-Assistant
+tracker=https://github.com/KonstantinosChantzis/QGIS-AI-Assistant/issues
+category=Vector
+icon=icon.png
+experimental=False
+deprecated=False
+hasProcessingProvider=no
+tags=ai,llm,assistant,chat,processing,ollama,claude,openai,agent,natural language,python
+changelog=1.0.0 First version: chat panel EN/DE, plan validation (whitelist, layers, fields, ranges, expressions), confirmation before execution, temporary result layers, GeoPackage and log export, backends mock/ollama/anthropic/openai | Erste Version: Chat-Panel DE/EN, Planprüfung, Bestätigung vor der Ausführung, temporäre Ergebnislayer, Export GeoPackage und Protokoll, Backends mock/ollama/anthropic/openai

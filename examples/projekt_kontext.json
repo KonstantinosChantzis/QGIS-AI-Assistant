@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Stadtteile",
+    "geometry": "polygon",
+    "fields": [
+      "fid",
+      "name"
+    ],
+    "features": 4
+  },
+  {
+    "name": "Wasserleitungen",
+    "geometry": "line",
+    "fields": [
+      "fid",
+      "leitung_id",
+      "material",
+      "dn",
+      "baujahr"
+    ],
+    "features": 84
+  },
+  {
+    "name": "Hydranten",
+    "geometry": "point",
+    "fields": [
+      "fid",
+      "hydrant_id",
+      "typ"
+    ],
+    "features": 42
+  },
+  {
+    "name": "Gebäude",
+    "geometry": "polygon",
+    "fields": [
+      "fid",
+      "gebaeude_id",
+      "nutzung",
+      "geschosse"
+    ],
+    "features": 128
+  }
+]

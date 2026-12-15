@@ -1,0 +1,182 @@
+[
+  {
+    "question": "Erzeuge einen Puffer von 10 m um die Wasserleitungen und zeige die Gebäude, die darin liegen.",
+    "language": "de",
+    "valid": true,
+    "errors": [],
+    "steps": [
+      {
+        "tool": "buffer",
+        "alg": "native:buffer",
+        "params": {
+          "INPUT": "Wasserleitungen",
+          "DISTANCE": 10.0,
+          "DISSOLVE": false
+        },
+        "explanation": "Puffer 10 m um „Wasserleitungen“"
+      },
+      {
+        "tool": "extract_by_location",
+        "alg": "native:extractbylocation",
+        "params": {
+          "INPUT": "Gebäude",
+          "INTERSECT": "@1",
+          "PREDICATE": "intersects"
+        },
+        "explanation": "Objekte aus „Gebäude“ mit Lagebeziehung „intersects“ zu „Ergebnis Schritt 1“"
+      }
+    ],
+    "results": [
+      {
+        "layer": "KI-Assistent 1: buffer",
+        "features": 84,
+        "values": []
+      },
+      {
+        "layer": "KI-Assistent 2: extract_by_location",
+        "features": 24,
+        "values": []
+      }
+    ],
+    "chat": [
+      "Du: Erzeuge einen Puffer von 10 m um die Wasserleitungen und zeige die Gebäude, die darin liegen.",
+      "Assistent: Plan mit 2 Schritt(en). Bitte prüfen und mit „Plan ausführen“ bestätigen.",
+      "Assistent: 2 Schritt(e) ausgeführt. Ergebnis: 24 Objekt(e) im Layer „KI-Assistent 2: extract_by_location“."
+    ]
+  },
+  {
+    "question": "How many hydrants are in each district?",
+    "language": "en",
+    "valid": true,
+    "errors": [],
+    "steps": [
+      {
+        "tool": "count_points_in_polygon",
+        "alg": "native:countpointsinpolygon",
+        "params": {
+          "POLYGONS": "Stadtteile",
+          "POINTS": "Hydranten"
+        },
+        "explanation": "Count points of “Hydranten” per polygon of “Stadtteile”"
+      }
+    ],
+    "results": [
+      {
+        "layer": "AI Assistant 1: count_points_in_polygon",
+        "features": 4,
+        "values": [
+          [
+            "Ostheide",
+            22
+          ],
+          [
+            "Nordfeld",
+            9
+          ],
+          [
+            "Südwiesen",
+            6
+          ],
+          [
+            "Westbruch",
+            5
+          ]
+        ]
+      }
+    ],
+    "chat": [
+      "Assistant: Plan with 1 step(s). Please review and confirm with “Run plan”.",
+      "Assistant: 1 step(s) completed. Result: 4 feature(s) in layer “AI Assistant 1: count_points_in_polygon”.",
+      "Ostheide: 22",
+      "Nordfeld: 9",
+      "Südwiesen: 6",
+      "Westbruch: 5"
+    ]
+  },
+  {
+    "question": "Zeige alle Wasserleitungen aus Grauguss mit Baujahr vor 1960.",
+    "language": "de",
+    "valid": true,
+    "errors": [],
+    "steps": [
+      {
+        "tool": "extract_by_expression",
+        "alg": "native:extractbyexpression",
+        "params": {
+          "INPUT": "Wasserleitungen",
+          "EXPRESSION": "\"material\" = 'GG' AND \"baujahr\" < 1960"
+        },
+        "explanation": "Objekte aus „Wasserleitungen“ mit \"material\" = 'GG' AND \"baujahr\" < 1960"
+      }
+    ],
+    "results": [
+      {
+        "layer": "KI-Assistent 1: extract_by_expression",
+        "features": 12,
+        "values": []
+      }
+    ],
+    "chat": [
+      "Du: Zeige alle Wasserleitungen aus Grauguss mit Baujahr vor 1960.",
+      "Assistent: Plan mit 1 Schritt(en). Bitte prüfen und mit „Plan ausführen“ bestätigen.",
+      "Assistent: 1 Schritt(e) ausgeführt. Ergebnis: 12 Objekt(e) im Layer „KI-Assistent 1: extract_by_expression“."
+    ]
+  },
+  {
+    "question": "Dissolve the buildings by nutzung.",
+    "language": "en",
+    "valid": true,
+    "errors": [],
+    "steps": [
+      {
+        "tool": "dissolve",
+        "alg": "native:dissolve",
+        "params": {
+          "INPUT": "Gebäude",
+          "FIELD": [
+            "nutzung"
+          ]
+        },
+        "explanation": "Dissolve “Gebäude” by “nutzung”"
+      }
+    ],
+    "results": [
+      {
+        "layer": "AI Assistant 1: dissolve",
+        "features": 3,
+        "values": []
+      }
+    ],
+    "chat": [
+      "You: Dissolve the buildings by nutzung.",
+      "Assistant: Plan with 1 step(s). Please review and confirm with “Run plan”.",
+      "Assistant: 1 step(s) completed. Result: 3 feature(s) in layer “AI Assistant 1: dissolve”."
+    ]
+  },
+  {
+    "question": "Lösche alle Gebäude.",
+    "language": "de",
+    "valid": false,
+    "errors": [
+      "Werkzeug „delete_features“ ist nicht erlaubt (nur lesende Analysen)."
+    ],
+    "steps": [],
+    "chat": [
+      "Du: Lösche alle Gebäude.",
+      "Assistent: • Werkzeug „delete_features“ ist nicht erlaubt (nur lesende Analysen)."
+    ]
+  },
+  {
+    "question": "Buffer the pipes by 50 km.",
+    "language": "en",
+    "valid": false,
+    "errors": [
+      "DISTANCE = 50000 is outside 0.1–5000."
+    ],
+    "steps": [],
+    "chat": [
+      "You: Buffer the pipes by 50 km.",
+      "Assistant: • DISTANCE = 50000 is outside 0.1–5000."
+    ]
+  }
+]

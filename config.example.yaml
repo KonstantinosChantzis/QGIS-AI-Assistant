@@ -1,0 +1,8 @@
+# Einstellungen für examples/run_demo.py (Kopie als config.yaml anlegen).
+# Im QGIS-Plugin stellt man dasselbe im Panel unter „Einstellungen“ ein.
+# backend: mock (ohne KI, für Tests/Demo) | ollama (lokal, Standard) | anthropic | openai
+backend: ollama
+model: qwen2.5:7b          # ollama z. B. qwen2.5:7b oder llama3.1:8b; anthropic: claude-sonnet-5-5; openai: gpt-4o-mini
+ollama_url: http://localhost:11434
+# API-Schlüssel NIE hier eintragen – nur als Umgebungsvariable:
+#   ANTHROPIC_API_KEY=...   bzw.   OPENAI_API_KEY=...

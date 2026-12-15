@@ -1,0 +1,6 @@
+# Plugin selbst: keine Zusatzbibliotheken (nur QGIS)
+# Tests und Konsolen-Demo:
+pytest>=7
+pyyaml>=6
+# Skripte für Testdaten und Vorschaubilder (in QGIS-Python bereits enthalten):
+# gdal, matplotlib
